@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Claude / agents config
+.claude/
+.agents/
+skills-lock.json
+ui-ux-pro-max-skill/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / temp
+Thumbs.db
+*.tmp

@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2218">
+  <meta name="description" content="Sorelle Bien-Être — salon de prothésie ongulaire à Saint-Symphorien-d'Ozon. Léa et Laurie vous accueillent pour des prestations soignées et personnalisées. Manucures, YUMI FEET, modelages.">
+  <title>Sorelle Bien-Être · Prothésie ongulaire — Saint-Symphorien-d'Ozon</title>
+  <link rel="canonical" href="https://sorellebienetre.fr/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Sorelle Bien-Être">
+  <meta property="og:title" content="Sorelle Bien-Être · Votre beauté, notre savoir-faire.">
+  <meta property="og:description" content="Léa et Laurie, prothésistes ongulaires à Saint-Symphorien-d'Ozon. Prestations soignées et personnalisées.">
+  <meta property="og:image" content="./assets/laurie-et-lea.JPG">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Sorelle Bien-Être",
+    "url": "https://sorellebienetre.fr/",
+    "telephone": "+33778347295",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "4 Rue de l'École",
+      "postalCode": "69360",
+      "addressLocality": "Saint-Symphorien-d'Ozon",
+      "addressRegion": "Auvergne-Rhône-Alpes",
+      "addressCountry": "FR"
+    },
+    "sameAs": ["https://www.instagram.com/sorelle.bienetre"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =================================================================
+       TOKENS — Spa nature zen (palette initiale)
+    ================================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    :root {
+      /* Sage — saturé, vibrant */
+      --sage:          #8A9D7A;
+      --sage-d:        #6F8161;
+      --sage-700:      #5A6B4D;
+      --sage-900:      #3A4A2F;
+      --sage-300:      #B5C2A5;
+      --sage-100:      #DDE5D0;
+      --sage-50:       #ECF0E0;
+
+      /* Neutrals — crèmes chaudes */
+      --ink:           #1E2218;
+      --ink-2:         #2A2F23;
+      --char:          #3C4233;
+      --text:          #2A2F23;
+      --text-sub:      #5A6453;
+      --text-mute:     #8E9583;
+      --cream:         #F5EFE3;
+      --cream-2:       #ECE3D0;
+      --bone:          #E7DCC5;
+      --paper:         #FBF7EE;
+      --paper-2:       #F7F1E1;
+
+      /* Accent — terracotta original */
+      --clay:          #C97B5A;
+      --clay-d:        #A85F3F;
+      --clay-light:    #E0A48A;
+
+      --line:          rgba(30, 34, 24, 0.10);
+      --line-2:        rgba(30, 34, 24, 0.05);
+      --line-dark:     rgba(251, 247, 238, 0.14);
+
+      --serif: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Outfit', -apple-system, sans-serif;
+      --mono:  'JetBrains Mono', ui-monospace, monospace;
+
+      --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --silk:   cubic-bezier(0.65, 0, 0.05, 1);
+    }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "ss01";
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+    ::selection { background: var(--clay); color: var(--paper); }
+
+    /* Film grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      pointer-events: none;
+      opacity: 0.05;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    /* Cursor follower (light) */
+    .cursor-light {
+      position: fixed;
+      top: 0; left: 0;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 240;
+      background: radial-gradient(circle, rgba(201,123,90,0.10) 0%, transparent 60%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.4s var(--ease);
+      opacity: 0;
+      mix-blend-mode: plus-lighter;
+    }
+    .cursor-light.is-on { opacity: 1; }
+    @media (hover: none) { .cursor-light { display: none; } }
+
+    /* Scroll progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--clay);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 300;
+      mix-blend-mode: difference;
+    }
+
+    /* Curtain intro */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: var(--ink);
+      transform: translateY(0);
+      animation: curtainUp 1.4s var(--silk) 0.4s forwards;
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+    }
+    .curtain__mark {
+      width: clamp(220px, 28vw, 360px);
+      height: auto;
+      color: var(--paper);
+      opacity: 0;
+      animation: markIn 0.7s var(--ease) 0.2s forwards, markOut 0.4s var(--ease) 1s forwards;
+    }
+    @keyframes curtainUp { to { transform: translateY(-100%); } }
+    @keyframes markIn  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes markOut { to { opacity: 0; transform: translateY(-12px); } }
+
+    /* =================================================================
+       LAYOUT
+    ================================================================= */
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    @media (min-width: 768px)  { .wrap { padding: 0 40px; } }
+    @media (min-width: 1280px) { .wrap { padding: 0 56px; } }
+
+    section { position: relative; }
+
+    /* =================================================================
+       TYPE — titres calibrés, text-wrap balance partout
+    ================================================================= */
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.022em;
+      line-height: 1.04;
+      color: var(--ink);
+      font-variation-settings: "opsz" 144, "SOFT" 50;
+      text-wrap: balance;
+    }
+    h1 em, h2 em, h3 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--clay);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+    p { text-wrap: pretty; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px; height: 1px;
+      background: currentColor;
+      opacity: 0.6;
+    }
+    .eyebrow--center::after {
+      content: '';
+      width: 22px; height: 1px;
+      background: currentColor;
+      opacity: 0.6;
+    }
+
+    /* =================================================================
+       REVEAL
+    ================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(6px);
+      transition: opacity 1.1s var(--ease) var(--d, 0ms),
+                  transform 1.1s var(--ease) var(--d, 0ms),
+                  filter 1.1s var(--ease) var(--d, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal.is-in { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+    .mask {
+      display: inline-block;
+      overflow: hidden;
+      padding: 0.08em 0;
+      vertical-align: bottom;
+    }
+    .mask > span {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 1.15s var(--silk);
+      transition-delay: var(--d, 0ms);
+      will-change: transform;
+    }
+    .is-in .mask > span,
+    .mask.is-in > span { transform: translateY(0); }
+
+    /* Image clip-path reveal */
+    .clip-reveal {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1.4s var(--silk) var(--d, 0ms);
+      will-change: clip-path;
+    }
+    .clip-reveal.is-in { clip-path: inset(0 0 0 0); }
+
+    @keyframes pulseSubtle {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(201,123,90,0)); }
+      50%      { filter: drop-shadow(0 0 14px rgba(201,123,90,0.4)); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50%      { transform: rotate(2.5deg); }
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes shimmer {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.04); }
+    }
+
+    /* =================================================================
+       NAV
+    ================================================================= */
+    .nav {
+      position: fixed;
+      top: 14px; left: 0; right: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .nav__pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 11px 13px 11px 22px;
+      background: rgba(30, 34, 24, 0.55);
+      border: 1px solid var(--line-dark);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-radius: 999px;
+      transition: background 0.6s var(--ease), border-color 0.6s var(--ease), max-width 0.7s var(--ease);
+    }
+    .nav--scrolled .nav__pill {
+      background: rgba(251, 247, 238, 0.78);
+      border-color: var(--line);
+      max-width: 880px;
+    }
+
+    .nav__brand {
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.5s var(--ease);
+    }
+    .nav__brand svg {
+      width: 116px;
+      height: auto;
+      display: block;
+    }
+    .nav--scrolled .nav__brand { color: var(--ink); }
+
+    .nav__links { display: none; gap: 30px; }
+    @media (min-width: 1024px) { .nav__links { display: flex; } }
+    .nav__links a {
+      font-size: 13px;
+      color: rgba(251, 247, 238, 0.72);
+      transition: color 0.3s var(--ease);
+      position: relative;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: currentColor;
+      transition: width 0.4s var(--ease);
+    }
+    .nav__links a:hover { color: var(--paper); }
+    .nav__links a:hover::after { width: 100%; }
+    .nav--scrolled .nav__links a { color: var(--text-sub); }
+    .nav--scrolled .nav__links a:hover { color: var(--ink); }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px 8px 18px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease);
+    }
+    .nav__cta:hover { background: var(--clay); color: var(--paper); }
+    .nav__cta:hover .nav__cta-orb { background: var(--paper); color: var(--clay); }
+    .nav__cta-orb {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.55s var(--spring);
+    }
+    .nav__cta:hover .nav__cta-orb { transform: translate(2px, -1px) rotate(-12deg); }
+    .nav__cta-orb svg { width: 12px; height: 12px; }
+
+    /* =================================================================
+       BUTTONS — magnetic-ready
+    ================================================================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px 10px 22px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+      will-change: transform;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn__orb {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: transform 0.55s var(--spring), background 0.4s var(--ease);
+    }
+    .btn:hover .btn__orb { transform: translate(3px, -1px) rotate(-12deg); }
+    .btn__orb svg { width: 13px; height: 13px; }
+
+    .btn--clay { background: var(--clay); color: var(--paper); }
+    .btn--clay .btn__orb { background: var(--ink); color: var(--paper); }
+    .btn--clay:hover { background: var(--clay-d); }
+
+    .btn--ink { background: var(--ink); color: var(--paper); }
+    .btn--ink .btn__orb { background: var(--paper); color: var(--ink); }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+      padding: 12px 22px;
+    }
+    .btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn--ghost-d {
+      background: transparent;
+      color: var(--paper);
+      border-color: var(--line-dark);
+      padding: 12px 22px;
+    }
+    .btn--ghost-d:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+    /* =================================================================
+       HERO
+    ================================================================= */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      padding: 130px 0 200px;
+      background: var(--ink);
+      color: var(--paper);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 30%, rgba(138,157,122,0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(201,123,90,0.16) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .hero__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    @media (min-width: 768px)  { .hero__grid { padding: 0 40px; } }
+    @media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 80px; align-items: center; } }
+    @media (min-width: 1280px) { .hero__grid { padding: 0 56px; } }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(251,247,238,0.82);
+      margin-bottom: 28px;
+      background: rgba(251,247,238,0.03);
+    }
+    .hero__badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--clay);
+      box-shadow: 0 0 0 0 rgba(201,123,90,0.5);
+      animation: pulseDot 2.6s ease-out infinite;
+    }
+    @keyframes pulseDot {
+      0%   { box-shadow: 0 0 0 0 rgba(201,123,90,0.5); }
+      80%  { box-shadow: 0 0 0 10px rgba(201,123,90,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,123,90,0); }
+    }
+
+    .hero__title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 64px);
+      letter-spacing: -0.028em;
+      line-height: 1.02;
+      color: var(--paper);
+      margin-bottom: 26px;
+      font-variation-settings: "opsz" 144, "SOFT" 50;
+      text-wrap: balance;
+      max-width: 18ch;
+    }
+    .hero__title .line { display: block; }
+    .hero__title em {
+      font-style: italic;
+      color: var(--clay);
+      animation: pulseSubtle 5s ease-in-out infinite;
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+
+    .hero__sub {
+      font-size: clamp(15px, 1.4vw, 17.5px);
+      line-height: 1.65;
+      color: rgba(251,247,238,0.78);
+      max-width: 48ch;
+      margin-bottom: 38px;
+    }
+    .hero__sub b { color: var(--paper); font-weight: 500; }
+
+    .hero__cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+
+    .hero__meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line-dark);
+      max-width: 460px;
+    }
+    .hero__meta-num {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.4vw, 34px);
+      color: var(--paper);
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .hero__meta-num em { color: var(--clay); font-style: italic; }
+    .hero__meta-lab {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(251,247,238,0.55);
+      line-height: 1.5;
+    }
+
+    /* Hero composition */
+    .hero__stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      aspect-ratio: 4/5;
+      perspective: 1200px;
+    }
+    .stage__plate {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(251,247,238,0.03);
+      transform-style: preserve-3d;
+      transition: transform 0.6s var(--ease);
+    }
+    .stage__plate-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .stage__plate-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 1.6s var(--ease);
+    }
+    .stage__plate:hover .stage__plate-inner img { transform: scale(1.05); }
+
+    .stage__card {
+      position: absolute;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 30px 50px -18px rgba(0,0,0,0.55);
+      border: 6px solid var(--ink);
+      z-index: 3;
+      transition: transform 0.7s var(--spring);
+    }
+    .stage__card img { width: 100%; height: 100%; object-fit: cover; }
+    .stage__card--a {
+      width: 36%;
+      aspect-ratio: 4/3;
+      bottom: -3%;
+      left: -6%;
+      transform: rotate(-5deg);
+      animation: float 7s ease-in-out infinite;
+      animation-delay: -3s;
+    }
+    .stage__card--b {
+      width: 30%;
+      aspect-ratio: 1/1;
+      top: -3%;
+      right: -3%;
+      transform: rotate(6deg);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .stage__sprig {
+      position: absolute;
+      top: 40%;
+      right: -10%;
+      width: 130px; height: 175px;
+      z-index: 4;
+      animation: sway 9s ease-in-out infinite;
+      transform-origin: top center;
+      color: var(--sage);
+    }
+
+    .stage__tag {
+      position: absolute;
+      bottom: 22%;
+      right: -8%;
+      z-index: 5;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 16px 32px -12px rgba(0,0,0,0.35);
+      animation: breathe 4s ease-in-out infinite;
+    }
+    .stage__tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--clay);
+    }
+
+    /* Marquees — dual, opposite directions */
+    .marquee {
+      position: absolute;
+      left: 0; right: 0;
+      overflow: hidden;
+      background: rgba(20,24,16,0.5);
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .marquee--top { bottom: 60px; padding: 16px 0; }
+    .marquee--bot { bottom: 0;    padding: 16px 0; background: rgba(20,24,16,0.7); }
+    .marquee__track {
+      display: inline-flex;
+      gap: 56px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .marquee--top .marquee__track { animation: scrollL 38s linear infinite; }
+    .marquee--bot .marquee__track { animation: scrollR 46s linear infinite; }
+    @keyframes scrollL { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+    @keyframes scrollR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .marquee__item {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--paper);
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 56px;
+    }
+    .marquee--bot .marquee__item {
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(251,247,238,0.55);
+    }
+    .marquee__star { color: var(--clay); font-style: normal; font-size: 13px; transform: translateY(-2px); }
+
+    /* =================================================================
+       SECTION
+    ================================================================= */
+    .section { padding: 130px 0; position: relative; }
+    @media (max-width: 768px) { .section { padding: 86px 0; } }
+
+    .section--paper  { background: var(--paper); }
+    .section--cream  { background: var(--cream); }
+    .section--sage   { background: var(--sage-50); }
+    .section--ink    { background: var(--ink); color: var(--paper); }
+
+    .sec-head {
+      max-width: 760px;
+      margin: 0 auto 70px;
+      text-align: center;
+    }
+    .sec-head--left {
+      text-align: left;
+      margin: 0 0 60px;
+      max-width: 780px;
+    }
+    .sec-head h2 {
+      font-size: clamp(34px, 4.8vw, 58px);
+      margin: 22px 0 22px;
+    }
+    .sec-head p {
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.7;
+      color: var(--text-sub);
+      max-width: 56ch;
+    }
+    .sec-head:not(.sec-head--left) p { margin-left: auto; margin-right: auto; }
+    .section--ink .sec-head h2 { color: var(--paper); }
+    .section--ink .sec-head p { color: rgba(251,247,238,0.72); }
+
+    /* =================================================================
+       PRESTATIONS — zig-zag editorial
+    ================================================================= */
+    .prest__row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+    .prest__row:last-of-type { border-bottom: 1px solid var(--line); }
+    @media (min-width: 900px) {
+      .prest__row {
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        padding: 64px 0;
+      }
+      .prest__row--reverse .prest__media { order: 2; }
+    }
+
+    .prest__media {
+      position: relative;
+      aspect-ratio: 5/4;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .prest__media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.8s var(--ease);
+    }
+    .prest__row:hover .prest__media img { transform: scale(1.06); }
+    .prest__media-tag {
+      position: absolute;
+      top: 18px; left: 18px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .prest__num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .prest__num::before {
+      content: '';
+      width: 22px; height: 1px;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    .prest__title {
+      font-size: clamp(28px, 3.8vw, 46px);
+      margin-bottom: 20px;
+      max-width: 14ch;
+    }
+    .prest__text {
+      font-size: clamp(15px, 1.25vw, 16.5px);
+      line-height: 1.7;
+      color: var(--text-sub);
+      max-width: 46ch;
+      margin-bottom: 28px;
+    }
+    .prest__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--char);
+      background: var(--paper);
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.5s var(--spring);
+    }
+    .chip:hover {
+      background: var(--sage-50);
+      border-color: var(--sage);
+      transform: translateY(-2px);
+    }
+    .chip__leaf { width: 11px; height: 11px; color: var(--sage-d); }
+
+    .prest__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ink);
+      transition: color 0.3s var(--ease), border-color 0.3s var(--ease), gap 0.4s var(--ease);
+    }
+    .prest__link:hover { color: var(--clay); border-color: var(--clay); gap: 18px; }
+    .prest__link svg { width: 13px; height: 13px; }
+
+    /* =================================================================
+       TARIFS
+    ================================================================= */
+    .tarifs__tabs {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .tab {
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      transition: all 0.4s var(--ease);
+    }
+    .tab:hover { color: var(--ink); border-color: var(--ink); }
+    .tab.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .panel { display: none; }
+    .panel.is-active {
+      display: block;
+      animation: panelIn 0.6s var(--ease);
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tarif-list {
+      max-width: 920px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .tarif-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding 0.4s var(--ease), background 0.4s var(--ease);
+      position: relative;
+    }
+    .tarif-row:hover {
+      padding-left: 16px;
+      padding-right: 16px;
+      background: var(--paper-2);
+    }
+    .tarif-row__name {
+      font-family: var(--serif);
+      font-size: clamp(18px, 2vw, 23px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .tarif-row__name em { font-style: italic; color: var(--clay); }
+    .tarif-row__desc {
+      display: block;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text-mute);
+      margin-top: 6px;
+      font-style: normal;
+      letter-spacing: 0;
+    }
+    .tarif-row__price {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 90px;
+      text-align: right;
+      white-space: nowrap;
+      letter-spacing: -0.015em;
+    }
+
+    .tarif-foot {
+      margin-top: 42px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+
+    .panel-note {
+      max-width: 720px;
+      margin: 26px auto 0;
+      padding: 22px 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-sub);
+    }
+    .panel-note p + p { margin-top: 8px; }
+    .panel-note b { color: var(--clay); font-weight: 600; }
+    .panel-note__legend {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-top: 12px !important;
+    }
+
+    /* =================================================================
+       GALERIE — marquee horizontal continu, motion-designer
+    ================================================================= */
+    .gal {
+      position: relative;
+      padding: 130px 0 130px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .gal__head {
+      max-width: 1320px;
+      margin: 0 auto 60px;
+      padding: 0 22px;
+    }
+    @media (min-width: 768px)  { .gal__head { padding: 0 40px; } }
+    @media (min-width: 1280px) { .gal__head { padding: 0 56px; } }
+
+    .gal__viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+    .gal__track {
+      display: flex;
+      gap: 22px;
+      width: max-content;
+      padding: 24px 22px;
+      animation: galSlide 50s linear infinite;
+      will-change: transform;
+    }
+    .gal__viewport:hover .gal__track { animation-play-state: paused; }
+    @keyframes galSlide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .gal__card {
+      position: relative;
+      flex-shrink: 0;
+      width: clamp(220px, 24vw, 320px);
+      aspect-ratio: 4/5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: 0 18px 38px -22px rgba(30,34,24,0.3);
+      transition: transform 0.7s var(--spring), box-shadow 0.7s var(--ease);
+    }
+    .gal__card:nth-child(odd)  { transform: translateY(0)    rotate(-0.8deg); }
+    .gal__card:nth-child(even) { transform: translateY(-18px) rotate(0.9deg); }
+    .gal__card:hover {
+      transform: translateY(-24px) rotate(0) scale(1.02);
+      box-shadow: 0 30px 60px -22px rgba(30,34,24,0.45);
+      z-index: 2;
+    }
+    .gal__card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.3s var(--ease);
+    }
+    .gal__card:hover img { transform: scale(1.07); }
+    .gal__card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(30,34,24,0.55) 100%);
+      opacity: 0;
+      transition: opacity 0.5s var(--ease);
+      pointer-events: none;
+    }
+    .gal__card:hover::after { opacity: 1; }
+    .gal__cap {
+      position: absolute;
+      bottom: 14px; left: 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--paper);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+      z-index: 2;
+    }
+    .gal__card:hover .gal__cap { opacity: 1; transform: translateY(0); }
+
+    .gal__hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 36px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    .gal__hint-arrow {
+      width: 28px; height: 12px;
+      color: var(--clay);
+      animation: drift 2.4s ease-in-out infinite;
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(7px); }
+    }
+
+    /* =================================================================
+       À PROPOS
+    ================================================================= */
+    .about {
+      padding: 140px 0;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      color: var(--paper);
+      background: var(--ink);
+    }
+    .about__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url('./assets/institut.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px) saturate(0.85);
+      opacity: 0.45;
+      transform: scale(1.06);
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(20,24,16,0.78) 0%, rgba(20,24,16,0.55) 50%, rgba(20,24,16,0.85) 100%),
+        radial-gradient(ellipse at 70% 30%, rgba(138,157,122,0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .about .eyebrow { color: rgba(251,247,238,0.55); }
+    .about__title { color: var(--paper); }
+    .about__title em { color: var(--clay-light); }
+    .about__lead { color: rgba(251,247,238,0.85); }
+    .about__quote {
+      color: var(--paper);
+      border-color: var(--line-dark) !important;
+    }
+    .about .principle__lab { color: rgba(251,247,238,0.55); }
+    .about .principle__text { color: var(--paper); }
+    .about .principle__icon { color: var(--sage-300); }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+    }
+    @media (min-width: 1024px) { .about__grid { grid-template-columns: 1.05fr 0.95fr; gap: 90px; } }
+
+    .about__text { max-width: 560px; }
+    .about__title {
+      font-size: clamp(32px, 4.4vw, 52px);
+      margin: 22px 0 26px;
+      max-width: 16ch;
+    }
+    .about__lead {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+    .about__quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(19px, 1.85vw, 23px);
+      line-height: 1.5;
+      color: var(--ink);
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 28px 0 36px;
+      letter-spacing: -0.01em;
+      max-width: 40ch;
+    }
+    .about__quote::before {
+      content: '"';
+      color: var(--clay);
+      font-size: 36px;
+      line-height: 0;
+      vertical-align: -8px;
+      margin-right: 4px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 24px;
+      margin-bottom: 38px;
+    }
+    .principle {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .principle__icon {
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      color: var(--sage-700);
+      transition: transform 0.6s var(--spring), color 0.4s var(--ease);
+    }
+    .principle:hover .principle__icon { transform: rotate(-8deg) scale(1.1); color: var(--clay); }
+    .principle__icon svg { width: 100%; height: 100%; }
+    .principle__lab {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 6px;
+    }
+    .principle__text {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+    }
+
+    /* Duo portraits */
+    .duo {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .duo__card {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -22px rgba(30,34,24,0.32);
+      transition: transform 0.7s var(--spring);
+    }
+    .duo__card:nth-child(1) { transform: translateY(-20px); }
+    .duo__card:nth-child(2) { transform: translateY(20px); }
+    .duo__card:hover { transform: translateY(-30px); }
+    .duo__card:nth-child(2):hover { transform: translateY(10px); }
+    .duo__card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.5s var(--ease);
+    }
+    .duo__card:hover img { transform: scale(1.06); }
+    .duo__name {
+      position: absolute;
+      bottom: 18px; left: 18px;
+      color: var(--paper);
+      z-index: 2;
+    }
+    .duo__name strong {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      display: block;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+    }
+    .duo__name span {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-top: 4px;
+      display: block;
+    }
+    .duo__seal {
+      position: absolute;
+      top: -22px; right: -22px;
+      width: 88px; height: 88px;
+      z-index: 4;
+      color: var(--paper);
+    }
+    .duo__seal-bg {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: 1px solid rgba(251,247,238,0.4);
+      border-radius: 50%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .duo__seal-text {
+      position: absolute;
+      inset: 0;
+      animation: spinSlow 30s linear infinite;
+    }
+    .duo__seal-mid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--paper);
+    }
+    .duo__seal-mid small {
+      display: block;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 7px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 3px;
+      opacity: 0.75;
+    }
+    @media (max-width: 768px) {
+      .duo__seal { top: -16px; right: -10px; width: 72px; height: 72px; }
+      .duo__seal-mid { font-size: 12px; }
+    }
+
+    /* =================================================================
+       TÉMOIGNAGES — spotlight cards
+    ================================================================= */
+    .testi {
+      position: relative;
+      padding: 130px 0;
+      isolation: isolate;
+      background: var(--sage-900);
+      color: var(--paper);
+      overflow: hidden;
+    }
+    .testi__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: url('./assets/fond-feuille-t%C3%A9moignages.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .testi .eyebrow { color: rgba(251,247,238,0.6); }
+    .testi h2 { color: var(--paper); }
+    .testi h2 em { color: var(--clay-light); }
+    .testi__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .testi__head .sec-head { text-align: left; margin: 0; max-width: 560px; }
+    .testi__head h2 { font-size: clamp(34px, 4.4vw, 54px); }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .rating-pill__num {
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .rating-pill__num em { font-style: italic; color: var(--clay); }
+    .rating-pill__lab {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      line-height: 1.5;
+    }
+
+    .testi__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 768px) {
+      .testi__grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .t1 { grid-column: span 3; }
+      .t2 { grid-column: span 3; transform: translateY(36px); }
+      .t3 { grid-column: span 6; max-width: 720px; margin: 18px auto 0; }
+    }
+    .testi-card {
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 36px 32px 30px;
+      border: 1px solid var(--line);
+      position: relative;
+      transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .testi-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(201,123,90,0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s var(--ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .testi-card:hover { transform: translateY(-6px); box-shadow: 0 32px 60px -22px rgba(74,82,64,0.22); }
+    .testi-card:hover::before { opacity: 1; }
+    .testi-card > * { position: relative; z-index: 1; }
+    .testi-card__q {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 60px;
+      line-height: 0.3;
+      color: var(--clay);
+      margin-bottom: 22px;
+    }
+    .testi-card__text {
+      font-family: var(--serif);
+      font-size: clamp(17px, 1.55vw, 19px);
+      line-height: 1.5;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+    .testi-card__author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .testi-card__monogram {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--sage-100);
+      color: var(--sage-900);
+      font-family: var(--serif);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+    .testi-card__name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .testi-card__meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+
+    /* =================================================================
+       INSTAGRAM
+    ================================================================= */
+    .insta__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 22px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    .insta__head h2 { font-size: clamp(32px, 4.2vw, 50px); }
+    .insta__handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 8px 12px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .insta__handle:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .insta__handle:hover .insta__handle-orb { background: var(--paper); color: var(--ink); }
+    .insta__handle-orb {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      transition: background 0.4s var(--ease), color 0.4s var(--ease);
+    }
+    .insta__handle-orb svg { width: 13px; height: 13px; }
+
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 768px) { .insta-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; } }
+    .insta-item {
+      aspect-ratio: 1/1;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .insta-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.1s var(--ease);
+    }
+    .insta-item:hover img { transform: scale(1.08); }
+    .insta-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(30,34,24,0.4);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+    }
+    .insta-item:hover::after { opacity: 1; }
+
+    /* =================================================================
+       CONTACT
+    ================================================================= */
+    .contact { background: var(--cream-2); padding: 120px 0; }
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 900px) { .contact__grid { grid-template-columns: 1.05fr 0.95fr; gap: 36px; } }
+
+    .contact__card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 44px 38px;
+    }
+    .contact__title {
+      font-size: clamp(28px, 3.6vw, 42px);
+      margin: 16px 0 22px;
+      max-width: 14ch;
+    }
+    .contact__sub {
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 44ch;
+    }
+
+    .contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .contact-row { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-row__icon { width: 38px; height: 38px; color: var(--sage-700); flex-shrink: 0; }
+    .contact-row__icon svg { width: 100%; height: 100%; }
+    .contact-row__lab {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 4px;
+    }
+    .contact-row__val {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+    .contact-row__val a { transition: color 0.3s var(--ease); }
+    .contact-row__val a:hover { color: var(--clay); }
+
+    .contact-hours {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .contact-hours dt { font-weight: 500; color: var(--ink); }
+    .contact-hours dd { text-align: right; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+    .contact-hours dd.closed { color: var(--text-mute); }
+
+    .contact__cta-row {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .contact__side {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .form-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px 28px;
+    }
+    .form-card__title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(22px, 2.6vw, 28px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 12px 0 8px;
+      color: var(--ink);
+    }
+    .form-card__title em { font-style: italic; color: var(--clay); }
+    .form-card__sub {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .rdv-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+    }
+    .field label span {
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--text-mute);
+      opacity: 0.7;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper-2);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--clay);
+      background: var(--paper);
+    }
+    .field textarea { resize: vertical; min-height: 64px; font-family: var(--sans); }
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 4 L6 8 L10 4' stroke='%235A6453' stroke-width='1.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .rdv-form .btn { grid-column: 1 / -1; margin-top: 6px; justify-content: center; }
+
+    .form-ok {
+      grid-column: 1 / -1;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--sage-50);
+      border: 1px solid var(--sage);
+      color: var(--sage-900);
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+    }
+    .form-ok.is-on { display: block; }
+
+    .contact__map {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 280px;
+      background: var(--sage-100);
+    }
+    .contact__map iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+      filter: grayscale(0.45) sepia(0.05) contrast(0.95);
+    }
+    .contact__map-overlay {
+      position: absolute;
+      bottom: 22px; left: 22px; right: 22px;
+      background: var(--paper);
+      padding: 18px 22px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 20px 40px -14px rgba(30,34,24,0.2);
+    }
+    .map-pin {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--clay);
+      color: var(--paper);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .map-pin svg { width: 16px; height: 16px; }
+    .contact__map-overlay strong {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 17px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      display: block;
+    }
+    .contact__map-overlay span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-mute);
+    }
+
+    /* =================================================================
+       CTA FINAL
+    ================================================================= */
+    .cta-final {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 140px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(201,123,90,0.20) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-final__title {
+      font-size: clamp(40px, 6vw, 78px);
+      margin: 22px 0 26px;
+      color: var(--paper);
+      max-width: 18ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-final__title em { color: var(--clay); animation: pulseSubtle 5s ease-in-out infinite; }
+    .cta-final__sub {
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(251,247,238,0.72);
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+    .cta-final__row {
+      display: inline-flex; gap: 12px; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cta-final .eyebrow { color: rgba(251,247,238,0.55); }
+
+    /* =================================================================
+       FOOTER
+    ================================================================= */
+    .footer {
+      background: var(--ink-2);
+      color: rgba(251,247,238,0.7);
+      padding: 64px 0 32px;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    @media (min-width: 768px) { .footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+    .footer__brand .nav__brand { color: var(--paper); margin-bottom: 16px; display: inline-block; }
+    .footer__brand .nav__brand svg { width: 140px; }
+    .footer__brand p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(251,247,238,0.6);
+      max-width: 280px;
+    }
+    .footer__col h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(251,247,238,0.5);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .footer__col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer__col a {
+      font-size: 14px;
+      color: rgba(251,247,238,0.7);
+      transition: color 0.3s var(--ease);
+    }
+    .footer__col a:hover { color: var(--clay); }
+    .footer__bot {
+      border-top: 1px solid var(--line-dark);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(251,247,238,0.45);
+    }
+
+    /* =================================================================
+       REDUCED MOTION
+    ================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; filter: none; }
+      .mask > span { transform: none; }
+      .clip-reveal { clip-path: none; }
+      .marquee__track { animation: none !important; }
+      .curtain { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Curtain intro -->
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__mark"><use href="#i-brand"/></svg>
+  </div>
+
+  <!-- Scroll progress + grain + cursor -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-light" aria-hidden="true"></div>
+
+  <!-- Icon library -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-olive" viewBox="0 0 44 44">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M22 6 Q22 24 22 38"/>
+          <path d="M22 14 Q14 12 9 17 Q15 21 22 18" fill="currentColor" fill-opacity="0.12"/>
+          <path d="M22 14 Q14 12 9 17 Q15 21 22 18"/>
+          <path d="M22 22 Q31 19 36 25 Q29 29 22 26" fill="currentColor" fill-opacity="0.12"/>
+          <path d="M22 22 Q31 19 36 25 Q29 29 22 26"/>
+          <path d="M22 30 Q15 27 11 33 Q17 36 22 33" fill="currentColor" fill-opacity="0.12"/>
+          <path d="M22 30 Q15 27 11 33 Q17 36 22 33"/>
+        </g>
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 44 44">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M22 6 C 22 6 11 18 11 26 C 11 32.5 16 37 22 37 C 28 37 33 32.5 33 26 C 33 18 22 6 22 6 Z"/>
+          <path d="M18 26 Q19 31 24 32" opacity="0.55"/>
+        </g>
+      </symbol>
+      <symbol id="i-bloom" viewBox="0 0 44 44">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <ellipse cx="22" cy="22" rx="6" ry="14"/>
+          <ellipse cx="22" cy="22" rx="6" ry="14" transform="rotate(60 22 22)"/>
+          <ellipse cx="22" cy="22" rx="6" ry="14" transform="rotate(120 22 22)"/>
+          <circle cx="22" cy="22" r="2.2" fill="currentColor" stroke="none" opacity="0.7"/>
+        </g>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 44 44">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M30 8 C 18 10 11 18 11 26 C 11 32 16 37 22 37 C 28 37 33 32 33 26 C 27 25 23 21 23 16 C 23 13 25 10 30 8 Z"/>
+          <circle cx="30" cy="14" r="1" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="i-sprig-l" viewBox="0 0 80 180">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M40 6 Q40 90 40 174"/>
+          <path d="M40 24 Q22 20 12 32 Q24 38 40 32" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M40 24 Q22 20 12 32 Q24 38 40 32"/>
+          <path d="M40 46 Q60 42 68 56 Q54 62 40 56" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M40 46 Q60 42 68 56 Q54 62 40 56"/>
+          <path d="M40 72 Q18 68 10 84 Q26 90 40 82" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M40 72 Q18 68 10 84 Q26 90 40 82"/>
+          <path d="M40 98 Q62 94 70 110 Q54 116 40 108" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M40 98 Q62 94 70 110 Q54 116 40 108"/>
+          <path d="M40 124 Q22 120 14 134 Q28 140 40 132" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M40 124 Q22 120 14 134 Q28 140 40 132"/>
+          <path d="M40 150 Q58 146 66 160 Q52 166 40 158" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M40 150 Q58 146 66 160 Q52 166 40 158"/>
+        </g>
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 38 38">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 6 Q9 6 9 9 L9 15 Q14 24 23 29 L29 29 Q31 29 31 27 L31 23 Q31 21 29 21 L26 22 Q24 22 23 20 L18 15 Q16 14 16 12 L17 9 Q17 7 15 7 Z"/>
+        </g>
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 38 38">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 4 C 12 4 7 9 7 15.5 C 7 23 19 33 19 33 C 19 33 31 23 31 15.5 C 31 9 26 4 19 4 Z"/>
+          <circle cx="19" cy="15" r="3"/>
+        </g>
+      </symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4.2"/>
+          <circle cx="17" cy="7" r="0.9" fill="currentColor"/>
+        </g>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12 L19 12"/>
+          <path d="M13 6 L19 12 L13 18"/>
+        </g>
+      </symbol>
+      <symbol id="i-leaf-sm" viewBox="0 0 12 12">
+        <g fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+          <path d="M6 1 Q1 4 1 8 Q4 10 6 10 Q11 8 11 4 Q9 2 6 1 Z" fill="currentColor" fill-opacity="0.2"/>
+          <path d="M3 8 Q6 6 9 4"/>
+        </g>
+      </symbol>
+
+      <!-- BRAND — SORELLE BIEN-ÊTRE outline -->
+      <symbol id="i-brand" viewBox="0 0 220 64" preserveAspectRatio="xMidYMid meet">
+        <text x="110" y="38"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.9"
+              font-family="Outfit, Arial, sans-serif"
+              font-weight="500"
+              font-size="34"
+              letter-spacing="3.5"
+              text-anchor="middle">SORELLE</text>
+        <line x1="22" y1="46" x2="198" y2="46" stroke="currentColor" stroke-width="0.7"/>
+        <text x="110" y="58"
+              fill="currentColor"
+              font-family="'JetBrains Mono', ui-monospace, monospace"
+              font-weight="500"
+              font-size="6"
+              letter-spacing="2.6"
+              text-anchor="middle">BIEN-ÊTRE</text>
+      </symbol>
+    </defs>
+  </svg>
+
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Navigation">
+    <div class="wrap">
+      <div class="nav__pill">
+        <a href="#top" class="nav__brand" aria-label="Sorelle Bien-Être · Accueil"><svg><use href="#i-brand"/></svg></a>
+        <div class="nav__links">
+          <a href="#prestations">Les prestations</a>
+          <a href="#tarifs">Les tarifs</a>
+          <a href="#salon">Le salon</a>
+          <a href="#contact">Prendre RDV</a>
+        </div>
+        <a href="#contact" class="nav__cta" data-magnetic>
+          Prendre RDV
+          <span class="nav__cta-orb"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__grid">
+
+      <div class="hero__text">
+        <span class="hero__badge reveal">
+          <span class="hero__badge-dot"></span>
+          <span>Saint-Symphorien-d'Ozon · Salon sur RDV</span>
+        </span>
+
+        <h1 class="hero__title">
+          <span class="line"><span class="mask"><span style="--d:100ms">Votre beauté,</span></span></span>
+          <span class="line"><span class="mask"><span style="--d:260ms">notre <em>savoir-faire.</em></span></span></span>
+        </h1>
+
+        <p class="hero__sub reveal" style="--d:560ms">
+          Léa et Laurie, prothésistes ongulaires, vous accueillent à
+          <b>Saint-Symphorien-d'Ozon</b> pour des prestations soignées et personnalisées.
+        </p>
+
+        <div class="hero__cta-row reveal" style="--d:720ms">
+          <a href="#prestations" class="btn btn--clay" data-magnetic>
+            Découvrir les prestations
+            <span class="btn__orb"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a href="#contact" class="btn btn--ghost-d" data-magnetic>Prendre rendez-vous</a>
+        </div>
+
+        <div class="hero__meta reveal" style="--d:880ms">
+          <div>
+            <div class="hero__meta-num"><em>2</em> sœurs</div>
+            <div class="hero__meta-lab">Léa & Laurie</div>
+          </div>
+          <div>
+            <div class="hero__meta-num"><span data-counter="200">0</span><em>+</em></div>
+            <div class="hero__meta-lab">Clientes<br>satisfaites</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__stage reveal" style="--d:440ms" aria-hidden="true" data-tilt>
+        <div class="stage__plate">
+          <div class="stage__plate-inner">
+            <img src="./assets/laurie-et-lea.JPG" alt="Léa et Laurie au salon">
+          </div>
+        </div>
+        <div class="stage__card stage__card--a">
+          <img src="./assets/IMG_2194.jpg" alt="French vert pastel">
+        </div>
+        <div class="stage__card stage__card--b">
+          <img src="./assets/IMG_2198.jpg" alt="French terracotta">
+        </div>
+        <svg class="stage__sprig"><use href="#i-sprig-l"/></svg>
+      </div>
+
+    </div>
+
+    <div class="marquee marquee--top" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">
+          Manucures <span class="marquee__star">✦</span>
+          Semi-permanent <span class="marquee__star">✦</span>
+          Renforcement <span class="marquee__star">✦</span>
+          Extensions gel <span class="marquee__star">✦</span>
+          Nail art <span class="marquee__star">✦</span>
+          YUMI FEET <span class="marquee__star">✦</span>
+          Modelage californien <span class="marquee__star">✦</span>
+        </span>
+        <span class="marquee__item" aria-hidden="true">
+          Manucures <span class="marquee__star">✦</span>
+          Semi-permanent <span class="marquee__star">✦</span>
+          Renforcement <span class="marquee__star">✦</span>
+          Extensions gel <span class="marquee__star">✦</span>
+          Nail art <span class="marquee__star">✦</span>
+          YUMI FEET <span class="marquee__star">✦</span>
+          Modelage californien <span class="marquee__star">✦</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="marquee marquee--bot" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">
+          Votre beauté · notre savoir-faire · Votre bien-être · notre priorité · Saint-Symphorien-d'Ozon · est. 2020 ·
+        </span>
+        <span class="marquee__item" aria-hidden="true">
+          Votre beauté · notre savoir-faire · Votre bien-être · notre priorité · Saint-Symphorien-d'Ozon · est. 2020 ·
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PRESTATIONS -->
+  <section class="section section--paper" id="prestations">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow eyebrow--center reveal">Les prestations</span>
+        <h2 class="reveal" style="--d:120ms">Embellir, prendre soin, <em>relâcher.</em></h2>
+        <p class="reveal" style="--d:240ms">
+          Trois univers, une même attention au détail. Chaque soin est pensé
+          pour vous mettre à l'aise du début à la fin.
+        </p>
+      </div>
+
+      <article class="prest__row reveal">
+        <div class="prest__media" data-parallax="0.2">
+          <img src="./assets/IMG_2197.jpg" alt="Manucure semi-permanent" loading="lazy">
+          <span class="prest__media-tag">01 · Manucures</span>
+        </div>
+        <div>
+          <div class="prest__num">01 · Manucures</div>
+          <h3 class="prest__title">Pour <em>embellir</em> vos ongles.</h3>
+          <p class="prest__text">
+            Semi-permanent, renforcement, extensions gel ou nail art, nous proposons
+            de nombreuses options pour embellir vos ongles !
+          </p>
+          <div class="prest__chips">
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Semi-permanent</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Renforcement gel</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Extensions chablon</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Nail art</span>
+          </div>
+          <a href="#tarifs" class="prest__link">Voir les tarifs <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prest__row prest__row--reverse reveal">
+        <div class="prest__media" data-parallax="0.2">
+          <img src="./assets/pied.jpg" alt="Beauté des pieds" loading="lazy">
+          <span class="prest__media-tag">02 · Beauté des pieds</span>
+        </div>
+        <div>
+          <div class="prest__num">02 · Beauté des pieds</div>
+          <h3 class="prest__title">Pour <em>chouchouter</em> vos pieds.</h3>
+          <p class="prest__text">
+            Pédicure soignée, hydratante et reposante. Le soin signature
+            <b>YUMI FEET</b> anti-callosités est proposé en option,
+            pour des pieds neufs en une séance.
+          </p>
+          <div class="prest__chips">
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Beauté des pieds</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Option YUMI FEET</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> + Semi-permanent</span>
+          </div>
+          <a href="#tarifs" class="prest__link">Voir les tarifs <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="prest__row reveal">
+        <div class="prest__media" data-parallax="0.2">
+          <img src="./assets/modelage.png" alt="Modelage californien" loading="lazy">
+          <span class="prest__media-tag">03 · Modelages</span>
+        </div>
+        <div>
+          <div class="prest__num">03 · Modelages</div>
+          <h3 class="prest__title">Pour <em>relâcher</em> tout votre stress.</h3>
+          <p class="prest__text">
+            Le fameux Californien ou bien une zone du corps de votre choix,
+            optez pour un modelage et relâcher tout votre stress !
+          </p>
+          <div class="prest__chips">
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Californien 60 min</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Zone ciblée 30 min</span>
+            <span class="chip"><svg class="chip__leaf"><use href="#i-leaf-sm"/></svg> Visage 15 min</span>
+          </div>
+          <a href="#tarifs" class="prest__link">Voir les tarifs <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- TARIFS -->
+  <section class="section section--cream" id="tarifs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow eyebrow--center reveal">Tarifs</span>
+        <h2 class="reveal" style="--d:120ms">Notre <em>grille tarifaire.</em></h2>
+        <p class="reveal" style="--d:240ms">
+          Du semi-permanent au modelage, voici l'intégralité des prestations et de leurs tarifs.
+        </p>
+      </div>
+
+      <div class="tarifs__tabs reveal" role="tablist">
+        <button class="tab is-active" data-tab="naturels">Ongles naturels</button>
+        <button class="tab" data-tab="ext">Extensions gel</button>
+        <button class="tab" data-tab="depose">Déposes</button>
+        <button class="tab" data-tab="art">Nails art</button>
+        <button class="tab" data-tab="yumi">Beauté des pieds</button>
+        <button class="tab" data-tab="mod">Modelages</button>
+      </div>
+
+      <div class="panel is-active" data-panel="naturels">
+        <div class="tarif-list">
+          <div class="tarif-row"><div><div class="tarif-row__name">Vernis <em>semi-permanent</em></div><div class="tarif-row__desc">Pose couleur ou french, tenue longue durée</div></div><div class="tarif-row__price">28 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Dépose <em>+ nouvelle pose semi</em></div><div class="tarif-row__desc">Retrait propre et recouvrement</div></div><div class="tarif-row__price">33 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Renforcement <em>gel</em></div><div class="tarif-row__desc">Pour ongles fins ou cassants</div></div><div class="tarif-row__price">40 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Remplissage <em>gel</em></div><div class="tarif-row__desc">Toutes les 3 à 4 semaines</div></div><div class="tarif-row__price">45 €</div></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="ext">
+        <div class="tarif-list">
+          <div class="tarif-row"><div><div class="tarif-row__name">Pose <em>gel avec capsules / chablon</em></div><div class="tarif-row__desc">Allongement sur-mesure</div></div><div class="tarif-row__price">50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Remplissage</div><div class="tarif-row__desc">Pour conserver une pose impeccable</div></div><div class="tarif-row__price">45 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Dépose autre prothésiste + <em>nouvelle pose</em></div><div class="tarif-row__desc">Supplément à la pose choisie</div></div><div class="tarif-row__price">+10 €</div></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="depose">
+        <div class="tarif-list">
+          <div class="tarif-row"><div><div class="tarif-row__name">Dépose <em>semi-permanent</em></div><div class="tarif-row__desc">Sans pose ensuite</div></div><div class="tarif-row__price">13 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Dépose <em>gel</em></div><div class="tarif-row__desc">Sans pose ensuite</div></div><div class="tarif-row__price">20 €</div></div>
+        </div>
+        <div class="panel-note">
+          <p>Reconstruction ongle (cassé ou fissuré). Réparation de l'ongle <b>offerte</b> pendant les 8 jours suivant la pose. Au delà des 8 jours, 1 ongle sera facturé 2 euros.</p>
+          <p class="panel-note__legend">PO* = prothésiste ongulaire</p>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="art">
+        <div class="tarif-list">
+          <div class="tarif-row"><div><div class="tarif-row__name">French <em>classique</em></div><div class="tarif-row__desc">Par doigt</div></div><div class="tarif-row__price">+0,50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">French <em>paillette</em></div><div class="tarif-row__desc">Par doigt</div></div><div class="tarif-row__price">+0,50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">French <em>léopard</em></div><div class="tarif-row__desc">Par doigt</div></div><div class="tarif-row__price">+1,50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Dégradé <em>paillette</em></div><div class="tarif-row__desc">Par doigt</div></div><div class="tarif-row__price">+0,50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Baby-Boomer</div><div class="tarif-row__desc">Par doigt</div></div><div class="tarif-row__price">+0,50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Cuti-Glitter</div><div class="tarif-row__desc">Par doigt</div></div><div class="tarif-row__price">+1,50 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Dessin*</div><div class="tarif-row__desc">Par dessin, selon complexité</div></div><div class="tarif-row__price">0,50 → 3 €</div></div>
+        </div>
+        <div class="panel-note">
+          <p>(<b>*</b>cœur, étoile, fleurs, courbe, ligne, léopard, effet sucre, déco noël…)</p>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="yumi">
+        <div class="tarif-list">
+          <div class="tarif-row"><div><div class="tarif-row__name">Soin <em>callosités</em></div><div class="tarif-row__desc">Traitement signature YUMI FEET</div></div><div class="tarif-row__price">35 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Soin callosités <em>+ semi-permanent</em></div><div class="tarif-row__desc">Le combo pieds neufs</div></div><div class="tarif-row__price">60 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Soin callosités + dépose + <em>semi-permanent</em></div><div class="tarif-row__desc">Soin complet, du retrait à la pose finale</div></div><div class="tarif-row__price">65 €</div></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="mod">
+        <div class="tarif-list">
+          <div class="tarif-row"><div><div class="tarif-row__name">Modelage <em>Californien</em></div><div class="tarif-row__desc">60 min — corps complet</div></div><div class="tarif-row__price">70 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Modelage <em>zone</em></div><div class="tarif-row__desc">30 min — au choix</div></div><div class="tarif-row__price">40 €</div></div>
+          <div class="tarif-row"><div><div class="tarif-row__name">Modelage <em>visage</em></div><div class="tarif-row__desc">15 min — rituel relaxant</div></div><div class="tarif-row__price">20 €</div></div>
+        </div>
+      </div>
+
+      <p class="tarif-foot reveal">Paiement CB · espèces · chèque · cartes cadeaux disponibles</p>
+    </div>
+  </section>
+
+
+  <!-- GALERIE — marquee horizontal continu -->
+  <section class="gal" id="galerie">
+    <div class="gal__head">
+      <div class="sec-head sec-head--left" style="margin:0;">
+        <span class="eyebrow reveal">Galerie · Créations récentes</span>
+        <h2 class="reveal" style="--d:120ms">Ce qui sort de nos mains, <em>jour après jour.</em></h2>
+      </div>
+    </div>
+
+    <div class="gal__viewport reveal" style="--d:240ms">
+      <div class="gal__track">
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener">
+          <img src="./assets/IMG_2193.jpg" alt="Manucure burgundy" loading="lazy">
+          <span class="gal__cap">Burgundy classique</span>
+        </a>
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener">
+          <img src="./assets/IMG_2199.jpg" alt="Vernis jaune pastel" loading="lazy">
+          <span class="gal__cap">Jaune solaire</span>
+        </a>
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener">
+          <img src="./assets/IMG_2200.jpg" alt="French rose" loading="lazy">
+          <span class="gal__cap">French rose</span>
+        </a>
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener">
+          <img src="./assets/IMG_2202.jpg" alt="Nude minimal" loading="lazy">
+          <span class="gal__cap">Nude minimal</span>
+        </a>
+        <!-- duplication pour boucle infinie sans saut -->
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="./assets/IMG_2193.jpg" alt="" loading="lazy">
+          <span class="gal__cap">Burgundy classique</span>
+        </a>
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="./assets/IMG_2199.jpg" alt="" loading="lazy">
+          <span class="gal__cap">Jaune solaire</span>
+        </a>
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="./assets/IMG_2200.jpg" alt="" loading="lazy">
+          <span class="gal__cap">French rose</span>
+        </a>
+        <a class="gal__card" href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" aria-hidden="true">
+          <img src="./assets/IMG_2202.jpg" alt="" loading="lazy">
+          <span class="gal__cap">Nude minimal</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LE SALON / À PROPOS -->
+  <section class="about" id="salon">
+    <div class="about__bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="about__grid">
+
+        <div class="about__text reveal">
+          <span class="eyebrow">Le salon · Léa & Laurie</span>
+          <h2 class="about__title">Un espace <em>moderne et épuré,</em> pensé pour votre confort.</h2>
+          <p class="about__lead">
+            Léa et Laurie, prothésistes ongulaires, proposent dans leur salon
+            situé à Saint Symphorien-d'Ozon de nombreuses prestations comme
+            des soins manucure et des modelages.
+          </p>
+          <blockquote class="about__quote">
+            Ici, tout est fait pour que vous vous sentiez détendue du début à la fin.
+          </blockquote>
+
+          <div class="principles">
+            <div class="principle">
+              <span class="principle__icon"><svg><use href="#i-olive"/></svg></span>
+              <div>
+                <div class="principle__lab">Savoir-faire</div>
+                <div class="principle__text">Une formation continue sur les dernières tendances.</div>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle__icon"><svg><use href="#i-drop"/></svg></span>
+              <div>
+                <div class="principle__lab">Personnalisé</div>
+                <div class="principle__text">Chaque soin est pensé pour vous.</div>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle__icon"><svg><use href="#i-bloom"/></svg></span>
+              <div>
+                <div class="principle__lab">Soigné</div>
+                <div class="principle__text">Précision du geste, finition impeccable.</div>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle__icon"><svg><use href="#i-moon"/></svg></span>
+              <div>
+                <div class="principle__lab">Bien-être</div>
+                <div class="principle__text">Un cocon où le temps se ralentit.</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn--clay" data-magnetic>
+            Venir nous rencontrer
+            <span class="btn__orb"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+
+        <div class="duo reveal" style="--d:200ms" aria-hidden="true">
+          <div class="duo__card">
+            <img src="./assets/lea.jpg" alt="Léa">
+            <div class="duo__name"><strong>Léa</strong><span>Prothésiste ongulaire</span></div>
+          </div>
+          <div class="duo__card">
+            <img src="./assets/laurie.JPG" alt="Laurie">
+            <div class="duo__name"><strong>Laurie</strong><span>Prothésiste ongulaire</span></div>
+          </div>
+          <div class="duo__seal">
+            <div class="duo__seal-bg"></div>
+            <div class="duo__seal-text">
+              <svg viewBox="0 0 88 88">
+                <defs>
+                  <path id="cp" d="M 44,44 m -33,0 a 33,33 0 1,1 66,0 a 33,33 0 1,1 -66,0"/>
+                </defs>
+                <text fill="currentColor" font-family="JetBrains Mono" font-size="6" letter-spacing="2.4">
+                  <textPath href="#cp">SORELLE · BIEN-ÊTRE · EST. 2020 · </textPath>
+                </text>
+              </svg>
+            </div>
+            <div class="duo__seal-mid">
+              <div>Sorelle<small>est. 2020</small></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TÉMOIGNAGES -->
+  <section class="testi" id="avis">
+    <div class="testi__bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="testi__head">
+        <div class="sec-head sec-head--left reveal">
+          <span class="eyebrow">Elles racontent</span>
+          <h2>Témoignages de <em>nos clientes.</em></h2>
+        </div>
+        <div class="rating-pill reveal" style="--d:120ms">
+          <div class="rating-pill__num">5<em>★</em></div>
+          <div class="rating-pill__lab">Sur 47 avis<br>clientes vérifiées</div>
+        </div>
+      </div>
+
+      <div class="testi__grid">
+        <article class="testi-card t1 reveal" data-spotlight>
+          <div class="testi-card__q">"</div>
+          <p class="testi-card__text">Prothésistes superbes ! Je ne suis jamais déçue, il y a un grand choix de couleurs et les filles s'adaptent aux tendances du moment en ce formant constamment à la nouveauté.</p>
+          <div class="testi-card__author">
+            <div class="testi-card__monogram">S</div>
+            <div>
+              <div class="testi-card__name">Sandra</div>
+              <div class="testi-card__meta">Cliente fidèle</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card t2 reveal" style="--d:120ms" data-spotlight>
+          <div class="testi-card__q">"</div>
+          <p class="testi-card__text">J'ai passé une incroyable après-midi détente dans leur tout nouveau institut cosy et épuré. Elles sont très douces et j'ai pu me détendre complètement. J'ai même eu un petit chocolat !</p>
+          <div class="testi-card__author">
+            <div class="testi-card__monogram">J</div>
+            <div>
+              <div class="testi-card__name">Julie</div>
+              <div class="testi-card__meta">Après-midi détente</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card t3 reveal" style="--d:240ms" data-spotlight>
+          <div class="testi-card__q">"</div>
+          <p class="testi-card__text">Deux filles aux doigts de fée, qui proposent, conseillent et s'adaptent à toutes les demandes. Large choix de couleurs. Travail soigné, salon épuré et reposant.</p>
+          <div class="testi-card__author">
+            <div class="testi-card__monogram">N</div>
+            <div>
+              <div class="testi-card__name">Nelly</div>
+              <div class="testi-card__meta">Saint-Symphorien-d'Ozon</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- INSTAGRAM -->
+  <section class="section section--paper" id="instagram">
+    <div class="wrap">
+      <div class="insta__head">
+        <div class="sec-head sec-head--left reveal" style="margin:0; max-width:520px;">
+          <span class="eyebrow">Sur Instagram</span>
+          <h2>Le quotidien du salon, <em>en direct.</em></h2>
+        </div>
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta__handle reveal" style="--d:120ms" data-magnetic>
+          @sorelle.bienetre
+          <span class="insta__handle-orb"><svg><use href="#i-insta"/></svg></span>
+        </a>
+      </div>
+
+      <div class="insta-grid">
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta-item reveal"><img src="./assets/IMG_2194.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta-item reveal" style="--d:60ms"><img src="./assets/IMG_2198.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta-item reveal" style="--d:120ms"><img src="./assets/IMG_2197.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta-item reveal" style="--d:180ms"><img src="./assets/IMG_2200.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta-item reveal" style="--d:240ms"><img src="./assets/IMG_2199.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="insta-item reveal" style="--d:300ms"><img src="./assets/IMG_2202.jpg" alt="" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact__grid">
+
+        <div class="contact__card reveal">
+          <span class="eyebrow">Prendre RDV</span>
+          <h2 class="contact__title">Votre <em>parenthèse</em> commence ici.</h2>
+          <p class="contact__sub">
+            Le plus simple : un appel ou un SMS à Léa ou Laurie,
+            avec la prestation souhaitée et un créneau qui vous arrange. On répond dans la journée.
+          </p>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-row__icon"><svg><use href="#i-phone"/></svg></span>
+              <div>
+                <div class="contact-row__lab">Léa</div>
+                <div class="contact-row__val"><a href="tel:+33778347295">07 78 34 72 95</a></div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__icon"><svg><use href="#i-phone"/></svg></span>
+              <div>
+                <div class="contact-row__lab">Laurie</div>
+                <div class="contact-row__val"><a href="tel:+33778387614">07 78 38 76 14</a></div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__icon"><svg><use href="#i-pin"/></svg></span>
+              <div>
+                <div class="contact-row__lab">Adresse</div>
+                <div class="contact-row__val">4 Rue de l'École<br>69360 Saint-Symphorien-d'Ozon</div>
+              </div>
+            </div>
+          </div>
+
+          <dl class="contact-hours">
+            <dt>Lundi</dt><dd class="closed">Fermé</dd>
+            <dt>Mardi</dt><dd>9h00 — 20h00</dd>
+            <dt>Mercredi</dt><dd>9h00 — 20h00</dd>
+            <dt>Jeudi</dt><dd class="closed">Fermé</dd>
+            <dt>Vendredi</dt><dd>9h00 — 20h00</dd>
+            <dt>Samedi</dt><dd>9h00 — 17h00</dd>
+            <dt>Dimanche</dt><dd class="closed">Fermé</dd>
+          </dl>
+
+          <div class="contact__cta-row">
+            <a href="tel:+33778347295" class="btn btn--clay" data-magnetic>
+              Appeler le salon
+              <span class="btn__orb"><svg><use href="#i-arrow"/></svg></span>
+            </a>
+            <a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic>DM Instagram</a>
+          </div>
+        </div>
+
+        <div class="contact__side">
+
+          <div class="form-card reveal" style="--d:200ms">
+            <span class="eyebrow">Demande rapide</span>
+            <h3 class="form-card__title">Réservez en <em>quelques clics.</em></h3>
+            <p class="form-card__sub">Remplissez le formulaire, on vous recontacte par SMS dans la journée.</p>
+
+            <form class="rdv-form" id="rdv-form" novalidate>
+              <div class="field">
+                <label for="f-name">Prénom</label>
+                <input id="f-name" name="prenom" type="text" required placeholder="Votre prénom">
+              </div>
+              <div class="field">
+                <label for="f-phone">Téléphone</label>
+                <input id="f-phone" name="phone" type="tel" required placeholder="06 12 34 56 78">
+              </div>
+              <div class="field field--full">
+                <label for="f-prest">Prestation souhaitée</label>
+                <select id="f-prest" name="prest" required>
+                  <option value="">Choisissez une prestation…</option>
+                  <option>Manucure semi-permanent</option>
+                  <option>Renforcement gel</option>
+                  <option>Pose gel / extensions</option>
+                  <option>Nail art</option>
+                  <option>Beauté des pieds</option>
+                  <option>Soin YUMI FEET</option>
+                  <option>Modelage californien (60 min)</option>
+                  <option>Modelage zone ciblée (30 min)</option>
+                  <option>Modelage visage (15 min)</option>
+                  <option>Autre — je précise dans le message</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="f-when">Disponibilité <span>(facultatif)</span></label>
+                <input id="f-when" name="when" type="text" placeholder="ex. samedi matin">
+              </div>
+              <div class="field field--full">
+                <label for="f-msg">Message <span>(facultatif)</span></label>
+                <textarea id="f-msg" name="msg" rows="2" placeholder="Une précision particulière ?"></textarea>
+              </div>
+              <div class="form-ok" id="form-ok">
+                Votre application SMS s'est ouverte avec votre demande pré-remplie. Plus qu'à envoyer !
+              </div>
+              <button type="submit" class="btn btn--clay" data-magnetic>
+                Envoyer ma demande
+                <span class="btn__orb"><svg><use href="#i-arrow"/></svg></span>
+              </button>
+            </form>
+          </div>
+
+          <div class="contact__map reveal" style="--d:280ms">
+            <iframe
+              src="https://www.google.com/maps?q=4+Rue+de+l'%C3%89cole,+69360+Saint-Symphorien-d'Ozon&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Carte du salon"></iframe>
+            <div class="contact__map-overlay">
+              <span class="map-pin"><svg><use href="#i-pin"/></svg></span>
+              <div>
+                <strong>Sorelle Bien-Être</strong>
+                <span>4 Rue de l'École · Saint-Symphorien-d'Ozon</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="wrap">
+      <span class="eyebrow eyebrow--center reveal">Prête à réserver ?</span>
+      <h2 class="cta-final__title reveal" style="--d:120ms">Votre bien-être, <em>notre priorité.</em></h2>
+      <p class="cta-final__sub reveal" style="--d:240ms">
+        Un appel, un SMS, un DM. Choisissez votre canal préféré
+        et on vous propose un créneau dans la semaine.
+      </p>
+      <div class="cta-final__row reveal" style="--d:380ms">
+        <a href="tel:+33778347295" class="btn btn--clay" data-magnetic>
+          Appeler maintenant
+          <span class="btn__orb"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="#prestations" class="btn btn--ghost-d" data-magnetic>Revoir les prestations</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#top" class="nav__brand" aria-label="Sorelle Bien-Être · Accueil"><svg><use href="#i-brand"/></svg></a>
+          <p>Salon de prothésie ongulaire et modelages à Saint-Symphorien-d'Ozon. Léa & Laurie, deux sœurs aux doigts de fée.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Prestations</h4>
+          <ul>
+            <li><a href="#prestations">Manucures</a></li>
+            <li><a href="#prestations">Soin YUMI FEET</a></li>
+            <li><a href="#prestations">Modelages</a></li>
+            <li><a href="#tarifs">Les tarifs</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Le salon</h4>
+          <ul>
+            <li><a href="#salon">Léa & Laurie</a></li>
+            <li><a href="#avis">Avis clientes</a></li>
+            <li><a href="#contact">Visite</a></li>
+            <li><a href="https://www.instagram.com/sorelle.bienetre" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33778347295">07 78 34 72 95 · Léa</a></li>
+            <li><a href="tel:+33778387614">07 78 38 76 14 · Laurie</a></li>
+            <li>Saint-Symphorien-d'Ozon</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bot">
+        <span>© 2026 Sorelle Bien-Être</span>
+        <span>Saint-Symphorien-d'Ozon · 69360</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    /* =========================================================
+       1. INTERSECTION REVEALS
+    ========================================================= */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal, .mask, .clip-reveal').forEach((el) => io.observe(el));
+
+    /* =========================================================
+       2. SCROLLED NAV + SCROLL PROGRESS
+    ========================================================= */
+    const nav = document.getElementById('nav');
+    const progress = document.querySelector('.scroll-progress');
+    let ticking = false;
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.transform = `scaleX(${Math.min(1, window.scrollY / h)})`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* =========================================================
+       3. TARIFF TABS
+    ========================================================= */
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === target));
+      });
+    });
+
+    /* =========================================================
+       4. SMOOTH ANCHORS
+    ========================================================= */
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (ev) => {
+        const id = a.getAttribute('href');
+        if (id.length <= 1) return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        ev.preventDefault();
+        const y = el.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+
+    /* =========================================================
+       5. CURSOR LIGHT (desktop only)
+    ========================================================= */
+    const cursor = document.querySelector('.cursor-light');
+    let mx = 0, my = 0, cx = 0, cy = 0, cursorActive = false;
+    if (window.matchMedia('(hover: hover)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        if (!cursorActive) { cursor.classList.add('is-on'); cursorActive = true; cx = mx; cy = my; }
+      });
+      window.addEventListener('mouseleave', () => { cursor.classList.remove('is-on'); cursorActive = false; });
+      function cursorTick() {
+        cx += (mx - cx) * 0.18;
+        cy += (my - cy) * 0.18;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+        requestAnimationFrame(cursorTick);
+      }
+      cursorTick();
+    }
+
+    /* =========================================================
+       6. MAGNETIC BUTTONS
+    ========================================================= */
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('[data-magnetic]').forEach((el) => {
+        const strength = 0.32;
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * strength;
+          const y = (e.clientY - r.top - r.height / 2) * strength;
+          el.style.transform = `translate(${x}px, ${y}px)`;
+          el.style.transition = 'transform 0.15s ease-out';
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+          el.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        });
+      });
+    }
+
+    /* =========================================================
+       7. TILT 3D ON HERO STAGE
+    ========================================================= */
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach((el) => {
+        const plate = el.querySelector('.stage__plate');
+        if (!plate) return;
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          plate.style.transform = `perspective(1200px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+        });
+        el.addEventListener('mouseleave', () => { plate.style.transform = ''; });
+      });
+    }
+
+    /* =========================================================
+       8. PARALLAX ON SCROLL
+    ========================================================= */
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    function parallaxTick() {
+      const vh = window.innerHeight;
+      parallaxEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const center = r.top + r.height / 2;
+        const offset = (center - vh / 2) / vh;
+        const speed = parseFloat(el.dataset.parallax) || 0.15;
+        const img = el.querySelector('img');
+        if (img) img.style.transform = `translateY(${offset * -40 * speed * 4}px) scale(1.08)`;
+      });
+      requestAnimationFrame(parallaxTick);
+    }
+    if (parallaxEls.length) parallaxTick();
+
+    /* =========================================================
+       9. SPOTLIGHT HOVER (testimonials)
+    ========================================================= */
+    document.querySelectorAll('[data-spotlight]').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* =========================================================
+       10. NUMBER COUNTERS
+    ========================================================= */
+    const counterIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.counter, 10);
+        const duration = 1400;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        counterIO.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-counter]').forEach((el) => counterIO.observe(el));
+
+    /* Marquees: vitesse constante (définie en CSS) */
+
+    /* =========================================================
+       12. RDV FORM — envoie un SMS pré-rempli à Léa
+    ========================================================= */
+    const rdvForm = document.getElementById('rdv-form');
+    const formOk  = document.getElementById('form-ok');
+    if (rdvForm) {
+      rdvForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        // Validation minimale
+        const required = rdvForm.querySelectorAll('[required]');
+        let valid = true;
+        required.forEach((el) => {
+          if (!el.value.trim()) { el.style.borderColor = '#C97B5A'; valid = false; }
+          else { el.style.borderColor = ''; }
+        });
+        if (!valid) return;
+
+        const d = new FormData(rdvForm);
+        const lines = [
+          `Bonjour, je suis ${d.get('prenom')}.`,
+          `Je souhaiterais réserver : ${d.get('prest')}.`,
+          d.get('when') ? `Disponibilité : ${d.get('when')}.` : '',
+          d.get('msg')  ? `Message : ${d.get('msg')}` : '',
+          `Mon numéro : ${d.get('phone')}.`,
+          `— Merci !`
+        ].filter(Boolean);
+        const body = lines.join('\n');
+        const sms  = `sms:+33778347295?&body=${encodeURIComponent(body)}`;
+        window.location.href = sms;
+
+        // Feedback visuel
+        formOk.classList.add('is-on');
+        setTimeout(() => formOk.classList.remove('is-on'), 6000);
+      });
+    }
+  </script>
+
+</body>
+</html>
