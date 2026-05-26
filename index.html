@@ -156,11 +156,25 @@
       color: var(--paper);
     }
     .curtain__mark {
-      width: clamp(220px, 28vw, 360px);
-      height: auto;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5.5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
       color: var(--paper);
       opacity: 0;
       animation: markIn 0.7s var(--ease) 0.2s forwards, markOut 0.4s var(--ease) 1s forwards;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .curtain__mark-sub {
+      font-family: var(--mono);
+      font-size: 0.22em;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      font-weight: 500;
     }
     @keyframes curtainUp { to { transform: translateY(-100%); } }
     @keyframes markIn  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -316,16 +330,27 @@
     }
 
     .nav__brand {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
       color: var(--paper);
       display: inline-flex;
-      align-items: center;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
       transition: color 0.5s var(--ease);
     }
-    .nav__brand svg {
-      width: 116px;
-      height: auto;
-      display: block;
+    .nav__brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      font-weight: 500;
+      display: none;
     }
+    @media (min-width: 480px) { .nav__brand-sub { display: inline; } }
     .nav--scrolled .nav__brand { color: var(--ink); }
 
     .nav__links { display: none; gap: 30px; }
@@ -1768,8 +1793,12 @@
       margin-bottom: 48px;
     }
     @media (min-width: 768px) { .footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
-    .footer__brand .nav__brand { color: var(--paper); margin-bottom: 16px; display: inline-block; }
-    .footer__brand .nav__brand svg { width: 140px; }
+    .footer__brand .nav__brand {
+      color: var(--paper);
+      margin-bottom: 14px;
+      font-size: 24px;
+    }
+    .footer__brand .nav__brand-sub { display: inline; font-size: 11px; opacity: 0.65; }
     .footer__brand p {
       font-size: 14px;
       line-height: 1.6;
@@ -1827,7 +1856,7 @@
 
   <!-- Curtain intro -->
   <div class="curtain" aria-hidden="true">
-    <svg class="curtain__mark"><use href="#i-brand"/></svg>
+    <div class="curtain__mark">Sorelle<span class="curtain__mark-sub">Bien-Être</span></div>
   </div>
 
   <!-- Scroll progress + grain + cursor -->
@@ -1945,7 +1974,7 @@
   <nav class="nav" id="nav" aria-label="Navigation">
     <div class="wrap">
       <div class="nav__pill">
-        <a href="#top" class="nav__brand" aria-label="Sorelle Bien-Être · Accueil"><svg><use href="#i-brand"/></svg></a>
+        <a href="#top" class="nav__brand" aria-label="Sorelle Bien-Être · Accueil">Sorelle<span class="nav__brand-sub">Bien-Être</span></a>
         <div class="nav__links">
           <a href="#prestations">Les prestations</a>
           <a href="#tarifs">Les tarifs</a>
@@ -2590,7 +2619,7 @@
     <div class="wrap">
       <div class="footer__grid">
         <div class="footer__brand">
-          <a href="#top" class="nav__brand" aria-label="Sorelle Bien-Être · Accueil"><svg><use href="#i-brand"/></svg></a>
+          <a href="#top" class="nav__brand" aria-label="Sorelle Bien-Être · Accueil">Sorelle<span class="nav__brand-sub">Bien-Être</span></a>
           <p>Salon de prothésie ongulaire et modelages à Saint-Symphorien-d'Ozon. Léa & Laurie, deux sœurs aux doigts de fée.</p>
         </div>
         <div class="footer__col">
